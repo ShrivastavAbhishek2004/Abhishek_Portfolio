@@ -36,7 +36,7 @@ function App() {
       
       <Navbar />
 
-      <div className="fixed left-4 top-1/2 -translate-y-1/2 space-y-4 z-50">
+      <div className="hidden md:block fixed left-4 top-1/2 -translate-y-1/2 space-y-4 z-50">
         <SocialButton href="https://github.com/ShrivastavAbhishek2004" icon={<Github />} label="GitHub" />
         <SocialButton href="https://www.linkedin.com/in/abhishek-kumar-shrivastav-777027266/" icon={<Linkedin />} label="LinkedIn" />
       </div>

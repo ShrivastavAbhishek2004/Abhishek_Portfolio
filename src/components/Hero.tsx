@@ -13,7 +13,7 @@ function Hero() {
           transition={{ duration: 0.8 }}
           className="text-left"
         >
-          <h1 className="text-5xl md:text-6xl font-poppins font-bold mb-4">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-bold mb-4">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-pink-500 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400">
               Abhishek Kumar Shrivastav
             </span>
@@ -55,7 +55,7 @@ function Hero() {
           transition={{ duration: 0.8 }}
           className="relative"
         >
-          <div className="relative w-80 h-80 mx-auto">
+          <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 mx-auto mt-12 md:mt-0">
             <motion.div
               className="absolute inset-0 rounded-full bg-gradient-to-r from-primary via-purple-500 to-pink-500 opacity-20 blur-2xl"
               animate={{ 
