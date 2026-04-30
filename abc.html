@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenStreetMap with Directions</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    #map {
+      width: 500px;
+      height: 500px;
+      margin: 20px auto;
+      border: 2px solid #000;
+    }
+    #directions {
+      margin-top: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>OpenStreetMap with Satellite View & Directions</h1>
+  <div id="map"></div>
+  <div id="directions">
+    <button id="getDirections">Get Directions to NIET</button>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Initialize the map
+    const map = L.map('map', {
+      attributionControl: false // Removes the Leaflet watermark
+    }).setView([28.474388, 77.503990], 15); // Centered at NIET, Greater Noida
+
+    // Add Esri Satellite Tiles
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18,
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+    }).addTo(map);
+
+    // Add a marker at NIET
+    const marker = L.marker([28.4629, 77.4907]).addTo(map);
+    marker.bindPopup("<b>NIET Greater Noida</b><br>Satellite View").openPopup();
+
+    // Add "Get Directions" button functionality
+    document.getElementById('getDirections').addEventListener('click', () => {
+      const lat = 28.4629;
+      const lng = 77.4907;
+      const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+      window.open(directionsUrl, '_blank'); // Opens directions in a new tab
+    });
+  </script>
+</body>
+</html>
