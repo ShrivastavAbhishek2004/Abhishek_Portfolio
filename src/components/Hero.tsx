@@ -5,7 +5,7 @@ import { TypewriterText } from './TypewriterText';
 
 function Hero() {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center px-4 md:px-36">
+    <section id="home" className="relative min-h-screen flex items-center justify-center px-4 md:px-36 pt-24 pb-12">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
